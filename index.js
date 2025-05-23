@@ -54,7 +54,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(environment.httpPort, () => {
-  console.log(`The server is listening on port ${environment.httpPort}`);
+  console.log(`The server is listening on port ${environment.httpPort} with env ${environment.envName}`);
 });
 
 // Define a request router
@@ -62,7 +62,7 @@ const router = {
   ping: (data, callback) => {
     callback(200, { message: "pong" });
   },
-  notFound: (data, callback) => {
+  notFound: (data, callback) => { 
     callback(404);
   },
 };
