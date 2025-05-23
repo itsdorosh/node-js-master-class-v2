@@ -81,5 +81,5 @@ httpsServer.listen(environment.httpsPort, () => {
 const router = {
   ping: handlers.ping,
   notFound: handlers.notFound,
-  users: handlers.users
+  users: handlers.users,
 };
