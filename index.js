@@ -1,12 +1,14 @@
 console.clear();
 
 import http from "http";
+import https from "https";
 import url from "url";
+import { readFileSync } from "fs";
 import { StringDecoder } from "string_decoder";
 
 import { environment } from "./config.js";
 
-const server = http.createServer((req, res) => {
+const unifiedServer = (req, res) => {
   const DECODER = new StringDecoder("utf-8");
 
   const PARSED_URL = url.parse(req.url, true);
@@ -51,10 +53,26 @@ const server = http.createServer((req, res) => {
       res.end(JSON.stringify(responsePayload));
     });
   });
+};
+
+const httpsOptions = {
+  key: readFileSync("./https/key.pem"),
+  cert: readFileSync("./https/cert.pem"),
+};
+
+const httpServer = http.createServer(unifiedServer);
+const httpsServer = https.createServer(httpsOptions, unifiedServer);
+
+httpServer.listen(environment.httpPort, () => {
+  console.log(
+    `The http server is listening on port ${environment.httpPort} on env ${environment.envName}`
+  );
 });
 
-server.listen(environment.httpPort, () => {
-  console.log(`The server is listening on port ${environment.httpPort} with env ${environment.envName}`);
+httpsServer.listen(environment.httpsPort, () => {
+  console.log(
+    `The https server is listening on port ${environment.httpsPort} on env ${environment.envName}`
+  );
 });
 
 // Define a request router
@@ -62,7 +80,7 @@ const router = {
   ping: (data, callback) => {
     callback(200, { message: "pong" });
   },
-  notFound: (data, callback) => { 
+  notFound: (data, callback) => {
     callback(404);
   },
 };
