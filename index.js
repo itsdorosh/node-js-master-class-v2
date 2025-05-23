@@ -2,7 +2,7 @@ console.clear();
 
 import http from "http";
 import https from "https";
-import url from "url";
+import { parse } from "url";
 import { readFileSync } from "fs";
 import { StringDecoder } from "string_decoder";
 
@@ -13,7 +13,7 @@ import { environment } from "./config.js";
 const unifiedServer = (req, res) => {
   const DECODER = new StringDecoder("utf-8");
 
-  const PARSED_URL = url.parse(req.url, true);
+  const PARSED_URL = parse(req.url, true);
   const PATH = PARSED_URL.pathname.replace(/\/+|\/+$/g, "");
   const METHOD = req.method.toUpperCase();
   const QUERY_STRING_OBJECT = PARSED_URL.query;
