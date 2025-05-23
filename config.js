@@ -4,12 +4,14 @@ environments.staging = {
   httpPort: 3000,
   httpsPort: 3001,
   envName: "staging",
+  hashingSecret: "thisIsASecret",
 };
 
 environments.production = {
   httpPort: 8000,
   httpsPort: 8001,
   envName: "production",
+  hashingSecret: "thisIsASecret",
 };
 
 // Determine which environment was passed as a command-line argument

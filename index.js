@@ -6,6 +6,8 @@ import url from "url";
 import { readFileSync } from "fs";
 import { StringDecoder } from "string_decoder";
 
+import { handlers } from "./lib/handlers.js";
+import { helpers } from "./lib/helpers.js";
 import { environment } from "./config.js";
 
 const unifiedServer = (req, res) => {
@@ -40,7 +42,7 @@ const unifiedServer = (req, res) => {
       queryStringObject: QUERY_STRING_OBJECT,
       method: METHOD,
       headers: HEADERS,
-      payload: PAYLOAD,
+      payload: helpers.parseJsonToObject(PAYLOAD),
     };
 
     routeHandler(DATA, (statusCode, responsePayload) => {
@@ -77,10 +79,7 @@ httpsServer.listen(environment.httpsPort, () => {
 
 // Define a request router
 const router = {
-  ping: (data, callback) => {
-    callback(200, { message: "pong" });
-  },
-  notFound: (data, callback) => {
-    callback(404);
-  },
+  ping: handlers.ping,
+  notFound: handlers.notFound,
+  users: handlers.users
 };
