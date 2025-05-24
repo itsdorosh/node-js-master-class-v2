@@ -47,8 +47,7 @@ const unifiedServer = (req, res) => {
 
     routeHandler(DATA, (statusCode, responsePayload) => {
       statusCode = typeof statusCode === "number" ? statusCode : 200;
-      responsePayload =
-        typeof responsePayload === "object" ? responsePayload : {};
+      responsePayload = typeof responsePayload === "object" ? responsePayload : {};
 
       res.setHeader("Content-Type", "application/json");
       res.writeHead(statusCode);
@@ -66,15 +65,11 @@ const httpServer = http.createServer(unifiedServer);
 const httpsServer = https.createServer(httpsOptions, unifiedServer);
 
 httpServer.listen(environment.httpPort, () => {
-  console.log(
-    `The http server is listening on port ${environment.httpPort} on env ${environment.envName}`
-  );
+  console.log(`The http server is listening on port ${environment.httpPort} on env ${environment.envName}`);
 });
 
 httpsServer.listen(environment.httpsPort, () => {
-  console.log(
-    `The https server is listening on port ${environment.httpsPort} on env ${environment.envName}`
-  );
+  console.log(`The https server is listening on port ${environment.httpsPort} on env ${environment.envName}`);
 });
 
 // Define a request router
