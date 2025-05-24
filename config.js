@@ -6,6 +6,11 @@ environments.staging = {
   envName: "staging",
   hashingSecret: "thisIsASecret",
   maxChecks: 5,
+  twilio: {
+    accountSid: process.env.TWILIO_ACCOUNT_SID,
+    authToken: process.env.TWILIO_AUTH_TOKEN,
+    from: process.env.TWILIO_NUMBER,
+  },
 };
 
 environments.production = {
@@ -14,15 +19,14 @@ environments.production = {
   envName: "production",
   hashingSecret: "thisIsASecret",
   maxChecks: 5,
+  twilio: {
+    accountSid: process.env.TWILIO_ACCOUNT_SID,
+    authToken: process.env.TWILIO_AUTH_TOKEN,
+    from: process.env.TWILIO_NUMBER,
+  },
 };
 
 // Determine which environment was passed as a command-line argument
+const NODE_ENV = typeof process.env.NODE_ENV === "string" ? process.env.NODE_ENV.toLowerCase() : "";
 
-const NODE_ENV =
-  typeof process.env.NODE_ENV === "string"
-    ? process.env.NODE_ENV.toLowerCase()
-    : "";
-
-export const environment = environments[NODE_ENV]
-  ? environments[NODE_ENV]
-  : environments.staging;
+export const environment = environments[NODE_ENV] ? environments[NODE_ENV] : environments.staging;
