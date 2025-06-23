@@ -11,6 +11,12 @@ environments.staging = {
     authToken: process.env.TWILIO_AUTH_TOKEN,
     from: process.env.TWILIO_NUMBER,
   },
+  templateGlobals: {
+    appName: "UptimeChecker",
+    companyName: "NotARealCompany, Inc",
+    yearCreated: "2025",
+    baseUrl: "http://localhost:3000/"
+  },
 };
 
 environments.production = {
@@ -23,6 +29,12 @@ environments.production = {
     accountSid: process.env.TWILIO_ACCOUNT_SID,
     authToken: process.env.TWILIO_AUTH_TOKEN,
     from: process.env.TWILIO_NUMBER,
+  },
+    templateGlobals: {
+    appName: "UptimeChecker",
+    companyName: "NotARealCompany, Inc",
+    yearCreated: "2025",
+    baseUrl: "http://localhost:8000/"
   },
 };
 
