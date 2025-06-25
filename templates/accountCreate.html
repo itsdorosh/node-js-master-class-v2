@@ -1,0 +1,33 @@
+<h1>Create your account</h1>
+<h2>Sign up is easy and only takes a few seconds.</h2>
+
+<div class="formWrapper">
+  <form id="accountCreate" action="/api/users" method="POST">
+    <div class="formError"></div>
+    <div class="inputWrapper">
+      <label for="firstName" class="inputLabel">First Name</label>
+      <input type="text" id="firstName" name="firstName" placeholder="Your name" required>
+    </div>
+    <div class="inputWrapper">
+      <label for="lastName" class="inputLabel">Last Name</label>
+      <input type="text" id="lastName" name="lastName" placeholder="Your last name" required>
+    </div>
+    <div class="inputWrapper">
+      <label for="phone" class="inputLabel">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
+    </div>
+    <div class="inputWrapper">
+      <label for="password" class="inputLabel">Password</label>
+      <input type="password" id="password" name="password" placeholder="Create a password" required>
+    </div>
+    <div class="inputWrapper">
+      <label class="inputLabel">
+        <input type="checkbox" id="tosAgreement" name="tosAgreement" required>
+        I agree to the <a href="/terms" target="_blank">terms and conditions</a>
+      </label>
+    </div>
+    <div class="inputWrapper ctaWrapper">
+      <button type="submit" class="cta blue">Get started</button>
+    </div>
+  </form>
+</div>
