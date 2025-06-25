@@ -1,32 +1,31 @@
 const app = {};
 
 app.config = {
-  "sessionToken": false
+  sessionToken: false,
 };
 
 app.client = {};
 
 app.client.request = (headers, path, method, queryStringObject, payload, callback) => {
-
   // Set defaults
-  headers = typeof headers == 'object' && headers !== null ? headers : {};
-  path = typeof path == 'string' ? path : '/';
-  method = typeof method == 'string' && ['GET', 'POST', 'PUT', 'DELETE'].indexOf(method) > -1 ? method.toUpperCase() : 'GET';
-  queryStringObject = typeof queryStringObject == 'object' && queryStringObject !== null ? queryStringObject : {};
-  payload = typeof payload == 'object' && payload !== null ?
-    payload : {};
+  headers = typeof headers == "object" && headers !== null ? headers : {};
+  path = typeof path == "string" ? path : "/";
+  method =
+    typeof method == "string" && ["GET", "POST", "PUT", "DELETE"].indexOf(method) > -1 ? method.toUpperCase() : "GET";
+  queryStringObject = typeof queryStringObject == "object" && queryStringObject !== null ? queryStringObject : {};
+  payload = typeof payload == "object" && payload !== null ? payload : {};
 
   // For each query string parameter sent, add it to the path
-  let requestUrl = path + '?';
+  let requestUrl = path + "?";
   let counter = 0;
   for (let queryKey in queryStringObject) {
     if (queryStringObject.hasOwnProperty(queryKey)) {
       counter++;
       // If this is the first query string parameter, add a ? to the end of the path
       if (counter > 1) {
-        requestUrl += '&';
+        requestUrl += "&";
       }
-      requestUrl += queryKey + '=' + encodeURIComponent(queryStringObject[queryKey]);
+      requestUrl += queryKey + "=" + encodeURIComponent(queryStringObject[queryKey]);
     }
   }
 
@@ -57,7 +56,6 @@ app.client.request = (headers, path, method, queryStringObject, payload, callbac
         // Call the callback with the status code and response
         callback(statusCode, responseReturned);
       }
-
     }
   };
 
