@@ -11,7 +11,7 @@ app.client.request = (headers, path, method, queryStringObject, payload, callbac
   headers = typeof headers == "object" && headers !== null ? headers : {};
   path = typeof path == "string" ? path : "/";
   method =
-    typeof method == "string" && ["GET", "POST", "PUT", "DELETE"].indexOf(method) > -1 ? method.toUpperCase() : "GET";
+    typeof method == "string" && ["GET", "POST", "PUT", "DELETE"].includes(method) ? method.toUpperCase() : "GET";
   queryStringObject = typeof queryStringObject == "object" && queryStringObject !== null ? queryStringObject : {};
   payload = typeof payload == "object" && payload !== null ? payload : {};
 
