@@ -59,6 +59,16 @@ header menu li.loggedIn{
   display: none;
 }
 
+.hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
 body.loggedIn header menu li.loggedIn{
   display: inline-block;
 }
