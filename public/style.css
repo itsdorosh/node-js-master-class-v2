@@ -94,11 +94,11 @@ header menu li.loggedIn {
   margin-bottom: 40px;
 }
 
-body.loggedIn header menu li.loggedIn {
+body.logged-in header menu li.logged-in {
   display: inline-block;
 }
 
-body.loggedIn header menu li.loggedOut {
+body.logged-in header menu li.logged-out {
   display: none;
 }
 
