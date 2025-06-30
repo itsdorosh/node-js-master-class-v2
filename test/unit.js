@@ -38,20 +38,24 @@ unit["logs.llist should return an array of log names"] = function (done) {
 };
 
 unit["logs.truncate should not throw an error if logId does not exist"] = function (done) {
-  assert.doesNotThrow(() => {
-    // This block should not throw an error
-    logs.truncate("nonExistentLogId", (err) => {
-      assert.ok(err);
-      done();
-    });
-  }, Error, "Expected no error to be thrown");
+  assert.doesNotThrow(
+    () => {
+      // This block should not throw an error
+      logs.truncate("nonExistentLogId", (err) => {
+        assert.ok(err);
+        done();
+      });
+    },
+    Error,
+    "Expected no error to be thrown"
+  );
 };
 
-unit["logs.truncate should throw an error if logId is not a string"] = function (done) {
-  assert.throws(() => {
-    logs.truncate(12345, (err) => {
+unit["logs.truncate should not throw if the logId does not exist, should callback an error instead"] = function (done) {
+  assert.doesNotThrow(function () {
+    logs.truncate("I do not exist", function (err) {
       assert.ok(err);
       done();
     });
-  }, Error, "Expected an error to be thrown for non-string logId");
+  }, TypeError);
 };

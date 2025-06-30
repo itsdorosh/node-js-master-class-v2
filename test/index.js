@@ -1,8 +1,14 @@
+import { env } from "process";
+
+// Override the NODE_ENV variable to ensure the test runner is run in a test environment
+env.NODE_ENV = "testing";
+
 /*
- * Test runner
- */
+* Test runner
+*/
 
 import { unit } from "./unit.js";
+import { api } from "./api.test.js";
 
 // Application logic for the test runner
 const _app = {};
@@ -10,6 +16,7 @@ const _app = {};
 // Holder of all tests
 _app.tests = {
   unit,
+  api
 };
 
 // Count all the tests
@@ -82,7 +89,7 @@ _app.produceTestReport = function (limit, successes, errors) {
   console.log("Fail: ", errors.length);
 
   // If there are errors, print them in detail
-  if (errors.length > 0) {
+  if (errors.length) {
     console.log("");
     console.log("--------BEGIN ERROR DETAILS--------");
     console.log("");
@@ -97,6 +104,9 @@ _app.produceTestReport = function (limit, successes, errors) {
 
   console.log("");
   console.log("--------END TEST REPORT--------");
+
+  // Exit
+  process.exit(Number(!!errors.length));
 };
 
 // Run the tests

@@ -1,11 +1,12 @@
-console.clear();
+
+import { pathToFileURL } from "url";
 
 import { server } from "./lib/server.js";
 import { workers } from "./lib/workers.js";
 import { cli } from "./lib/cli.js";
 
 const app = {
-  init: () => {
+  init: (callback) => {
     // Start the server
     server.init();
 
@@ -15,10 +16,15 @@ const app = {
     setTimeout(() => {
       // Start the CLI
       cli.init();
+
+      callback();
     }, 50);
   },
 };
 
-app.init();
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.clear();
+  app.init(() => {});
+}
 
 export { app };

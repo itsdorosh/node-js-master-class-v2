@@ -1,3 +1,5 @@
+import { env } from "process";
+
 const environments = {};
 
 environments.staging = {
@@ -16,6 +18,25 @@ environments.staging = {
     companyName: "NotARealCompany, Inc",
     yearCreated: "2025",
     baseUrl: "http://localhost:3000/"
+  },
+};
+
+environments.testing = {
+  httpPort: 4000,
+  httpsPort: 4001,
+  envName: "testing",
+  hashingSecret: "thisIsASecret",
+  maxChecks: 5,
+  twilio: {
+    accountSid: process.env.TWILIO_ACCOUNT_SID,
+    authToken: process.env.TWILIO_AUTH_TOKEN,
+    from: process.env.TWILIO_NUMBER,
+  },
+  templateGlobals: {
+    appName: "UptimeChecker",
+    companyName: "NotARealCompany, Inc",
+    yearCreated: "2025",
+    baseUrl: "http://localhost:4000/"
   },
 };
 
@@ -39,6 +60,5 @@ environments.production = {
 };
 
 // Determine which environment was passed as a command-line argument
-const NODE_ENV = typeof process.env.NODE_ENV === "string" ? process.env.NODE_ENV.toLowerCase() : "";
-
+const NODE_ENV = typeof env.NODE_ENV === "string" ? env.NODE_ENV.toLowerCase() : "";
 export const environment = environments[NODE_ENV] ? environments[NODE_ENV] : environments.staging;
