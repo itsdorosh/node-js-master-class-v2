@@ -1,4 +1,4 @@
-import { env } from "process";
+import {env} from "node:process";
 
 const environments = {};
 
@@ -9,9 +9,9 @@ environments.staging = {
   hashingSecret: "thisIsASecret",
   maxChecks: 5,
   twilio: {
-    accountSid: process.env.TWILIO_ACCOUNT_SID,
-    authToken: process.env.TWILIO_AUTH_TOKEN,
-    from: process.env.TWILIO_NUMBER,
+    accountSid: env.TWILIO_ACCOUNT_SID,
+    authToken: env.TWILIO_AUTH_TOKEN,
+    from: env.TWILIO_NUMBER,
   },
   templateGlobals: {
     appName: "UptimeChecker",
@@ -28,9 +28,9 @@ environments.testing = {
   hashingSecret: "thisIsASecret",
   maxChecks: 5,
   twilio: {
-    accountSid: process.env.TWILIO_ACCOUNT_SID,
-    authToken: process.env.TWILIO_AUTH_TOKEN,
-    from: process.env.TWILIO_NUMBER,
+    accountSid: env.TWILIO_ACCOUNT_SID,
+    authToken: env.TWILIO_AUTH_TOKEN,
+    from: env.TWILIO_NUMBER,
   },
   templateGlobals: {
     appName: "UptimeChecker",
@@ -47,9 +47,9 @@ environments.production = {
   hashingSecret: "thisIsASecret",
   maxChecks: 5,
   twilio: {
-    accountSid: process.env.TWILIO_ACCOUNT_SID,
-    authToken: process.env.TWILIO_AUTH_TOKEN,
-    from: process.env.TWILIO_NUMBER,
+    accountSid: env.TWILIO_ACCOUNT_SID,
+    authToken: env.TWILIO_AUTH_TOKEN,
+    from: env.TWILIO_NUMBER,
   },
     templateGlobals: {
     appName: "UptimeChecker",
